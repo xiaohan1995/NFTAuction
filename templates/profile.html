@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - NFT拍卖平台</title>
+    <link rel="stylesheet" href="/statics/css/nft-auction.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="/statics/js/eth.js"></script>
+    <script src="/statics/js/ajax.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1><a href="/">NFT拍卖平台</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/index">首页</a></li>
+                <li><a href="/info">拍卖详情</a></li>
+                <li><a href="/profile" class="active">个人中心</a></li>
+                <li><button id="walletBtn" class="wallet-btn">连接钱包</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="user-info-card">
+                    <div class="user-avatar">👤</div>
+                    <h2 id="userName">用户昵称</h2>
+                    <p class="user-wallet" id="userWalletAddress">0x0000...0000</p>
+                </div>
+                
+                <nav class="profile-nav">
+                    <ul>
+                        <li><a href="#my-nfts" class="nav-link active">我的NFT</a></li>
+                        <li><a href="#my-auctions" class="nav-link">我的拍卖</a></li>
+                        <li><a href="#bidding-history" class="nav-link">出价历史</a></li>
+                        <li><a href="#settings" class="nav-link">账户设置</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="profile-main">
+                <section id="my-nfts" class="profile-section active">
+                    <h2>我的NFT</h2>
+                    <div class="mint-nft-section">
+                        <h3>铸造新NFT</h3>
+                        <form class="mint-nft-form">
+                            
+                            <div class="form-group">
+                                <label for="mintNFTDescription">描述</label>
+                                <textarea id="mintNFTDescription" rows="3" placeholder="描述您的NFT..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="mintNFTImage">图片链接</label>
+                                <input type="text" id="mintNFTImage"  placeholder="输入图片链接">
+                            </div>
+                            
+                            <button type="button" class="primary-btn" id="mintNFTBtn">铸造NFT</button>
+                        </form>
+                    </div>
+                    <div class="nft-grid" id="nft-grid">
+                        
+   
+                    </div>
+                </section>
+                
+                <section id="my-auctions" class="profile-section">
+                    <h2>我的拍卖</h2>
+                    <div class="auction-list" id="auction-list">
+                        <div class="auction-item">
+                            <div class="auction-preview">
+                                <div class="nft-image">🎨</div>
+                                <div class="auction-details">
+                                    <h3>数字艺术藏品 #001</h3>
+                                    <p class="auction-status status-active">进行中</p>
+                                    <p>当前出价: 2.5 ETH | 目标: 5.0 ETH</p>
+                                    <p>剩余时间: 2天 3小时</p>
+                                </div>
+                            </div>
+                            <div class="auction-actions">
+                                <button class="btn-secondary">编辑</button>
+                                <button class="btn-danger">结束拍卖</button>
+                            </div>
+                        </div>
+                        
+                        <div class="auction-item">
+                            <div class="auction-preview">
+                                <div class="nft-image">🖼️</div>
+                                <div class="auction-details">
+                                    <h3>Crypto Punks Variant</h3>
+                                    <p class="auction-status status-ended">已结束</p>
+                                    <p>最终出价: 8.2 ETH</p>
+                                    <p>结束时间: 2023-06-15</p>
+                                </div>
+                            </div>
+                            <div class="auction-actions">
+                                <button class="btn-secondary">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="bidding-history" class="profile-section">
+                    <h2>出价历史</h2>
+                    <div class="bidding-history-list">
+                        <div class="bidding-item">
+                            <div class="bidding-preview">
+                                <div class="nft-image">🎭</div>
+                                <div class="bidding-details">
+                                    <h3>3D雕塑艺术</h3>
+                                    <p>出价: 3.2 ETH</p>
+                                    <p>时间: 2023-06-15 14:30:22</p>
+                                    <p class="bidding-status status-winning">领先</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bidding-item">
+                            <div class="bidding-preview">
+                                <div class="nft-image">🎵</div>
+                                <div class="bidding-details">
+                                    <h3>音乐NFT专辑</h3>
+                                    <p>出价: 1.8 ETH</p>
+                                    <p>时间: 2023-06-14 09:15:30</p>
+                                    <p class="bidding-status status-outbid">被超越</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="settings" class="profile-section">
+                    <h2>账户设置</h2>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label for="displayName">显示名称</label>
+                            <input type="text" id="displayName" value="用户昵称">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">邮箱</label>
+                            <input type="email" id="email" value="user@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bio">个人简介</label>
+                            <textarea id="bio" rows="3">这是一段个人简介...</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>钱包地址</label>
+                            <p class="wallet-display" id="settingsWalletAddress">0x742d35Cc6634C0532925a3b844Bc454e4438f44e</p>
+                        </div>
+                        
+                        <button type="submit" class="primary-btn">保存设置</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <!-- 发起拍卖模态框 -->
+        <div id="auctionModal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>发起拍卖</h3>
+                    <span class="close" id="closeAuctionModal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="auctionTokenId">NFT Token ID</label>
+                        <input type="text" id="auctionTokenId" readonly>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="auctionStartingPrice">起拍价 (ETH)</label>
+                            <input type="number" id="auctionStartingPrice" placeholder="0.1" min="0.001" step="0.001">
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="auctionReservePrice">保留价 (ETH)</label>
+                            <input type="number" id="auctionReservePrice" placeholder="1.0" min="0">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="auctionEndDate">结束时间</label>
+                        <input type="datetime-local" id="auctionEndDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="auctionDurationDays">拍卖持续天数</label>
+                        <select id="auctionDurationDays">
+                            <option value="">选择持续时间</option>
+                            <option value="1">1 天</option>
+                            <option value="3">3 天</option>
+                            <option value="7">7 天</option>
+                            <option value="14">14 天</option>
+                            <option value="30">30 天</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelAuction">取消</button>
+                    <button type="button" class="primary-btn" id="confirmAuction">确认发起</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/statics/js/profile.js"></script>
+    <script>
+        async function getNFT() {
+            // 获取用户NFT列表功能
+            //try {
+                // 使用钱包地址替换硬编码地址
+                const walletAddress = "0x72e2E9FAaB624796FC29Ae4057BBf1D2b254325e"; // 实际应用中应从钱包获取
+                const data = await Ajax.post('/getUserNFT', { owner: walletAddress });
+                console.log('获取用户NFT列表:', data);
+                
+                // 如果成功获取数据，可以在这里更新页面内容
+                if(data && data.data) {
+                    displayUserNFTs(data.data); // 显示NFT的函数
+                }
+            // } catch (error) {
+            //     console.error('获取NFT列表失败:', error);
+            // }
+        }
+        async function getUserAuctions() {
+            // 获取用户拍卖功能
+            //try {
+                // 使用钱包地址替换硬编码地址
+                const walletAddress = "0x72e2E9FAaB624796FC29Ae4057BBf1D2b254325e"; // 实际应用中应从钱包获取
+                const data = await Ajax.post('/getUserAuctions', { owner: walletAddress });
+                console.log('获取用户拍卖:', data);
+                if(data && data.data) {
+                    displayUserAuctions(data.data); // 显示拍卖的函数
+                }
+            //}
+        }
+        
+        function displayUserNFTs(nfts) {
+            console.log('显示用户NFT:', nfts);
+            // 清空现有内容
+            document.getElementById('nft-grid').innerHTML = '';
+            // 这里可以根据返回的NFT数据显示在页面上
+            for (const nft of nfts) {
+                // 创建NFT卡片的HTML结构
+                console.log('NFT:', nft);
+                const nftCard = `
+                    <div class="nft-card">
+                        <div class="nft-image">🎨</div>
+                        <div class="nft-info">
+                            <h3 class="nft-title">NFT Token ID: ${nft.TokenID}</h3>
+                            <p class="nft-owner">拥有者: ${nft.Owner}</p>
+                            <div class="nft-actions">
+                                <button class="btn-primary" onclick="openAuctionModal('${nft.TokenID}', '${nft.Contract}')">发起拍卖</button>
+                            </div>
+                        </div>
+                    </div>`;
+                document.getElementById('nft-grid').innerHTML += nftCard;
+            }
+            
+        }
+
+        function displayUserAuctions(auctions){
+            console.log('显示用户拍卖:', auctions);
+            document.getElementById('auction-list').innerHTML = '';
+            for (const auction of auctions) {
+                // 创建拍卖的HTML结构
+                console.log('Auction:', auction);
+                const hightprice = auction.HighestBid/10**18;
+                const auctionItem = `
+                    <div class="auction-item">
+                        <div class="auction-preview">
+                            <div class="nft-image">🎨</div>
+                            <div class="auction-details">
+                                <h3>NFT Token ID: ${auction.NFTTokenID}</h3>
+                                <p>当前出价:`+hightprice+`ETH</p>
+                                <p>结束时间：${auction.EndTime}</p>
+                            </div>
+                            <div class="auction-actions">
+                                <button class="btn-secondary" data-id="${auction.ID}">查看详情</button>
+                                <button class="btn-danger" data-id="${auction.ID}">结束拍卖</button>
+                            </div>
+                        </div>
+                    </div>`
+                document.getElementById('auction-list').innerHTML += auctionItem;
+            }
+        }
+
+        //跳转拍卖详情页
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-secondary') && e.target.hasAttribute('data-id')) {
+                const auctionId = e.target.getAttribute('data-id');
+                window.location.href = `/info/${auctionId}`;
+            }
+        });
+
+        // 结束拍卖
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-danger') && e.target.hasAttribute('data-id')) {
+                const auctionId = e.target.getAttribute('data-id');
+                // 添加结束拍卖逻辑
+                endAuction(auctionId);
+            }
+        });
+        
+        // 打开发起拍卖模态框
+        function openAuctionModal(tokenId, contractAddress) {
+            // 设置NFT Token ID
+            document.getElementById('auctionTokenId').value = tokenId;
+            
+            // 显示模态框
+            document.getElementById('auctionModal').style.display = 'flex';
+            
+            // 添加事件监听器
+            document.getElementById('closeAuctionModal').onclick = closeAuctionModal;
+            document.getElementById('cancelAuction').onclick = closeAuctionModal;
+            document.getElementById('confirmAuction').onclick = function() { confirmAuction(tokenId, contractAddress); };
+            
+            // 点击模态框外部关闭
+            window.onclick = function(event) {
+                const modal = document.getElementById('auctionModal');
+                if (event.target === modal) {
+                    closeAuctionModal();
+                }
+            }
+        }
+        
+        // 关闭拍卖模态框
+        function closeAuctionModal() {
+            document.getElementById('auctionModal').style.display = 'none';
+        }
+        
+        // 确认发起拍卖
+        async function confirmAuction(tokenId, contractAddress) {
+            const startingPrice = document.getElementById('auctionStartingPrice').value;
+            const reservePrice = document.getElementById('auctionReservePrice').value;
+            const endDateValue = document.getElementById('auctionEndDate').value;
+            const durationDays = document.getElementById('auctionDurationDays').value;
+            
+            // 验证必填字段
+            if(!startingPrice || !reservePrice) {
+                alert('请填写起拍价和保留价');
+                return;
+            }
+            
+            let endTime;
+            if(endDateValue) {
+                // 使用手动输入的时间
+                endTime = new Date(endDateValue).getTime() / 1000; // 转换为秒级时间戳
+            } else if(durationDays) {
+                // 根据持续天数计算结束时间
+                const now = new Date();
+                const endDateTime = new Date(now.getTime() + parseInt(durationDays) * 24 * 60 * 60 * 1000);
+                endTime = endDateTime.getTime() / 1000; // 转换为秒级时间戳
+            } else {
+                alert('请选择拍卖结束时间或持续天数');
+                return;
+            }
+            
+            // 准备拍卖数据
+            const auctionData = {
+                tokenId: tokenId,
+                contractAddress: contractAddress,
+                startingPrice: parseFloat(startingPrice),
+                reservePrice: parseFloat(reservePrice),
+                endTime: endTime
+            };
+            
+            console.log('发起拍卖请求:', auctionData);
+            await createAuction(auctionData);
+            // 这里应该调用API创建拍卖
+            // 示例: await Ajax.post('/createAuction', auctionData);
+            
+            alert(`NFT ${tokenId} 的拍卖已创建！\n起拍价: ${startingPrice} ETH\n保留价: ${reservePrice} ETH\n结束时间: ${new Date(endTime * 1000).toLocaleString()}`);
+            
+            // 关闭模态框
+            closeAuctionModal();
+            
+            // 可选：重置表单
+            document.getElementById('auctionStartingPrice').value = '';
+            document.getElementById('auctionReservePrice').value = '';
+            document.getElementById('auctionEndDate').value = '';
+            document.getElementById('auctionDurationDays').value = '';
+        }
+        
+        // 为拍卖持续天数下拉菜单添加自动填充结束时间的功能
+        document.getElementById('auctionDurationDays').addEventListener('change', function() {
+            if(this.value) {
+                const days = parseInt(this.value);
+                const now = new Date();
+                const futureDate = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
+                
+                // 格式化为datetime-local所需的格式 (YYYY-MM-DDTHH:mm)
+                const year = futureDate.getFullYear();
+                const month = String(futureDate.getMonth() + 1).padStart(2, '0');
+                const day = String(futureDate.getDate()).padStart(2, '0');
+                const hours = String(futureDate.getHours()).padStart(2, '0');
+                const minutes = String(futureDate.getMinutes()).padStart(2, '0');
+                
+                const formattedDate = `${year}-${month}-${day}T${hours}:${minutes}`;
+                document.getElementById('auctionEndDate').value = formattedDate;
+            }
+        });
+
+        // 添加结束拍卖功能
+        async function endAuction(auctionId) {
+    // 检查钱包是否已连接
+    if (!window.eth || !window.eth.account) {
+        alert('请先连接钱包');
+        return;
+    }
+
+    console.log('结束拍卖，拍卖ID:', auctionId);
+
+    try {
+        // 拍卖合约地址
+        const auctionContractAddress = "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9";
+        
+        // 拍卖合约ABI - 包含endAuction函数
+        const NFTA_ABIJSON = [
+            {
+                "type": "function",
+                "name": "endAuction",
+                "inputs": [
+                    {
+                        "name": "_auctionId",
+                        "type": "uint256",
+                        "internalType": "uint256"
+                    }
+                ],
+                "outputs": [],
+                "stateMutability": "nonpayable"
+            }
+        ];
+
+        // 加载合约
+        window.eth.loadContract(auctionContractAddress, NFTA_ABIJSON);
+        console.log('拍卖合约已加载');
+
+        // 获取当前gas价格和估算gas限制
+        let gasPrice;
+        try {
+            const provider = new ethers.providers.Web3Provider(window.ethereum);
+            gasPrice = await provider.getGasPrice();
+            // 增加gas价格以确保交易能被快速处理
+            gasPrice = gasPrice.mul(120).div(100); // 增加20%
+        } catch (e) {
+            // 如果无法获取gas价格，使用默认值
+            gasPrice = ethers.utils.parseUnits('20', 'gwei');
+        }
+
+        // 准备交易选项
+        const options = {
+            gasLimit: ethers.BigNumber.from(500000), // 设置合理的gas限制
+            gasPrice: gasPrice
+        };
+
+        const functionName = "endAuction";
+
+        // 将auctionId转换为BigNumber
+        const auctionIdBN = ethers.BigNumber.from(auctionId.toString());
+
+        console.log('准备调用合约函数，参数:', {
+            auctionId: auctionIdBN.toString()
+        });
+
+        // 调用合约函数结束拍卖
+        const result = await window.eth.callContractFunction(
+            auctionContractAddress,
+            functionName,
+            auctionIdBN,
+            options
+        );
+
+        // 等待交易被确认
+        const receipt = await result.wait();
+        console.log('交易收据:', receipt);
+
+        if (receipt.status === 1) {
+            console.log('拍卖结束成功！');
+            alert('拍卖结束成功！');
+            // 可以在这里添加页面刷新或其他UI更新逻辑
+            return true;
+        } else {
+            console.error('拍卖结束失败，交易被回滚');
+            alert('拍卖结束失败，交易被回滚');
+            return false;
+        }
+    } catch (error) {
+        console.error('结束拍卖失败:', error);
+        if (error.receipt) {
+            console.error('交易收据:', error.receipt);
+        }
+        
+        // 根据错误类型提供更具体的错误信息
+        if (error.message.includes('insufficient funds')) {
+            alert('账户余额不足，无法支付gas费用。错误详情：' + error.message);
+        } else if (error.message.includes('auction not ended')) {
+            alert('拍卖尚未结束，无法提前终止。');
+        } else if (error.message.includes('auction already ended')) {
+            alert('拍卖已经结束。');
+        } else {
+            alert('结束拍卖失败，请检查控制台错误信息: ' + error.message);
+        }
+        return false;
+    }
+}
+
+        
+        getNFT();
+        getUserAuctions();
+    </script>
+    
+    <style>
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            width: 500px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            color: #333;
+        }
+        
+        .close {
+            font-size: 24px;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-group.half {
+            flex: 1;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFT拍卖平台 - 首页</title>
+    <link rel="stylesheet" href="/statics/css/nft-auction.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="/statics/js/eth.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>NFT拍卖平台</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/index">首页</a></li>
+                <li><a href="/info">拍卖详情</a></li>
+                <li><a href="/profile" class="active">个人中心</a></li>
+                <li><a href="javascript:;" onclick="loginOut()">退出登录</a></li>
+                <li><button id="walletBtn" class="wallet-btn">连接钱包</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- 统计数据卡片 -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3 id="totalNfts">0</h3>
+                    <p>总NFT数量</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="activeAuctions">0</h3>
+                    <p>进行中拍卖</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalVolume">0 ETH</h3>
+                    <p>交易总量</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="topBidder">--</h3>
+                    <p>最高出价者</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 拍卖物品列表 -->
+        <section class="auction-section">
+            <div class="section-header">
+                <h2>正在进行的拍卖</h2>
+                <div class="filters">
+                    <select id="sortFilter">
+                        <option value="endTime">即将结束</option>
+                        <option value="priceHigh">价格最高</option>
+                        <option value="priceLow">价格最低</option>
+                        <option value="newest">最新发布</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="auction-grid" id="auctionGrid">
+                <!-- 拍卖物品将通过JavaScript动态加载 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- NFT详情模态框 -->
+    <div id="nftModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody">
+                <!-- 模态框内容将通过JavaScript填充 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/statics/js/nft-auction.js"></script>
+</body>
+</html>

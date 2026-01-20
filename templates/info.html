@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFT拍卖详情 - NFT拍卖平台</title>
+    <link rel="stylesheet" href="/statics/css/nft-auction.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="/statics/js/eth.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1><a href="/">NFT拍卖平台</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/index">首页</a></li>
+                <li><a href="/profile" class="active">个人中心</a></li>
+                <li><button id="walletBtn" class="wallet-btn">连接钱包</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="auction-detail-container">
+            <div class="auction-detail-left">
+                <div class="nft-display">
+                    <img src="" alt="NFT 图片" id="nftImage" class="nft-image">
+                </div>
+                
+                <div class="nft-description">
+                    <h2>项目描述</h2>
+                    <p>这是一个独特的数字艺术品，由知名艺术家创作。这个NFT代表了区块链上独一无二的数字资产，具有收藏价值和投资潜力。作品采用了先进的生成算法，呈现出令人惊叹的视觉效果。</p>
+                    
+                    <h3>属性</h3>
+                    <div class="attributes-grid">
+                        <div class="attribute-item">
+                            <p class="attribute-trait">稀有度</p>
+                            <p class="attribute-value">史诗</p>
+                        </div>
+                        <div class="attribute-item">
+                            <p class="attribute-trait">类型</p>
+                            <p class="attribute-value">艺术</p>
+                        </div>
+                        <div class="attribute-item">
+                            <p class="attribute-trait">版本</p>
+                            <p class="attribute-value">#1/100</p>
+                        </div>
+                        <div class="attribute-item">
+                            <p class="attribute-trait">创建时间</p>
+                            <p class="attribute-value">2023-05-15</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="auction-detail-right">
+                <div class="nft-info">
+                    <h1 id="nftName">数字艺术藏品 #1234</h1>
+                    <p class="creator-info">
+                        <span>创作者:</span>
+                        <span id="creatorAddress">0x742d35Cc6634C0532925a3b844Bc454e4438f44e</span>
+                    </p>
+                    <p class="owner-info">
+                        <span>当前所有者:</span>
+                        <span id="ownerAddress">0x8626f694ab03392c3027790268224f354b542472</span>
+                    </p>
+                </div>
+                
+                <div class="auction-stats">
+                    <div class="current-bid">
+                        <p>当前出价</p>
+                        <h2 id="currentBid">5.28 ETH</h2>
+                        <p class="usd-value">$8,420.50</p>
+                    </div>
+                    
+                    <div class="auction-timer">
+                        <p>拍卖剩余时间</p>
+                        <div class="timer" id="auctionTimer">
+                            <span class="time-unit"><span class="time-number" id="days">03</span>天</span>
+                            <span class="time-unit"><span class="time-number" id="hours">12</span>小时</span>
+                            <span class="time-unit"><span class="time-number" id="minutes">45</span>分钟</span>
+                            <span class="time-unit"><span class="time-number" id="seconds">30</span>秒</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bid-form">
+                    <div class="input-group">
+                        <label for="bidAmount">出价金额 (ETH)</label>
+                        <input type="number" id="bidAmount" placeholder="输入您的出价" min="0.01" step="0.01" value="">
+                    </div>
+                    <button id="placeBidBtn" class="bid-button">提交出价</button>
+                
+                </div>
+                
+                <div class="auction-history">
+                    <h3>历史出价记录</h3>
+                    <div class="history-list" id="bidHistory">
+                        <div class="history-item">
+                            <div class="bidder-info">
+                                <span class="bidder-address">0x3f5CE5FBFe3E9af3971d8955d10F6f6b6cC21c2c</span>
+                                <span class="bid-time">2023-06-15 14:30:22</span>
+                            </div>
+                            <div class="bid-amount">6.12 ETH</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="bidder-info">
+                                <span class="bidder-address">0x8626f694ab03392c3027790268224f354b542472</span>
+                                <span class="bid-time">2023-06-15 14:25:45</span>
+                            </div>
+                            <div class="bid-amount">5.98 ETH</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="bidder-info">
+                                <span class="bidder-address">0x742d35Cc6634C0532925a3b844Bc454e4438f44e</span>
+                                <span class="bid-time">2023-06-15 14:20:10</span>
+                            </div>
+                            <div class="bid-amount">5.85 ETH</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="bidder-info">
+                                <span class="bidder-address">0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643</span>
+                                <span class="bid-time">2023-06-15 14:15:33</span>
+                            </div>
+                            <div class="bid-amount">5.70 ETH</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="bidder-info">
+                                <span class="bidder-address">0x39B81a6Ca321D690249E3308c8c0A0639076e0Cd</span>
+                                <span class="bid-time">2023-06-15 14:10:05</span>
+                            </div>
+                            <div class="bid-amount">5.50 ETH</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="nftId" value="{{.id}}">
+    </main>
+
+    <script src="/statics/js/auction-detail.js"></script>
+    <script src="/statics/js/ajax.js"></script>
+    <script>
+        let timerInterval = null;
+        
+        function getNftInfo() { 
+            var nftId = document.getElementById("nftId").value;
+            Ajax.post("/getAuctionInfo", {id: nftId}).then(function(res) {
+                if (res.data) {
+                    const auction = res.data;
+                    
+                    // 清除之前的定时器
+                    if (timerInterval) {
+                        clearInterval(timerInterval);
+                    }
+                    
+                    // 转换ETH值（从Wei到ETH）
+                    const currentBidEth = parseFloat(auction.CurrentBid || 0) / 1e18;
+                    const highestBidEth = parseFloat(auction.HighestBid || 0) / 1e18;
+                    
+                    // 设置基本信息
+                    document.getElementById("nftName").innerHTML = "NFT Token ID: #" + auction.NFTTokenID;
+                    document.getElementById("creatorAddress").innerHTML = auction.Owner;
+                    document.getElementById("ownerAddress").innerHTML = auction.HighestBidder || "无人出价";
+                    
+                    // 使用最高出价作为当前出价
+                    const displayBid = highestBidEth > 0 ? highestBidEth : currentBidEth;
+                    document.getElementById("currentBid").innerHTML = displayBid.toFixed(6) + " ETH";
+                    
+                    // 计算剩余时间
+                    calculateAndDisplayTimeLeft(auction.EndTime);
+                    
+                    // 设置出价相关
+                    document.getElementById("bidAmount").placeholder = "最低出价: " + (displayBid + 0.001).toFixed(6) + " ETH";
+                    //document.getElementById("buyNowBtn").innerHTML = "立即购买 (" + displayBid.toFixed(6) + " ETH)";
+                    
+                    // TODO: 根据实际需求展示更多拍卖信息
+                    console.log("拍卖详情:", auction);
+                } else {
+                    console.error("获取拍卖详情失败:", res.message);
+                }
+            }).catch(function(error) {
+                console.error("请求失败:", error);
+            });
+        }
+        
+        function calculateAndDisplayTimeLeft(endTime) {
+            // 清除之前的定时器
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            // endTime 是 Unix 时间戳（秒）
+            const endTimeMs = endTime * 1000; // 转换为毫秒
+            
+            // 立即更新一次
+            updateTimeDisplay(endTimeMs);
+            
+            // 每秒更新一次
+            timerInterval = setInterval(function() {
+                updateTimeDisplay(endTimeMs);
+            }, 1000);
+        }
+        
+        function updateTimeDisplay(endTimeMs) {
+            const now = new Date().getTime();
+            const distance = endTimeMs - now;
+            
+            if (distance <= 0) {
+                document.getElementById("auctionTimer").innerHTML = '<span class="time-unit"><span class="time-number">00</span>天</span>' +
+                    '<span class="time-unit"><span class="time-number">00</span>小时</span>' +
+                    '<span class="time-unit"><span class="time-number">00</span>分钟</span>' +
+                    '<span class="time-unit"><span class="time-number">00</span>秒</span>';
+                document.getElementById("auctionStatus").innerHTML = "拍卖已结束";
+                
+                // 停止定时器
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                }
+                return;
+            }
+            
+            // 计算天、小时、分钟、秒
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // 更新页面元素
+            document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+        }
+        
+        getNftInfo();
+    </script>
+</body>
+</html>
